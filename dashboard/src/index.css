@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #0b1117;
+    color: #e6edf3;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Custom sleek scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b1117;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #233243;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #33485f;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  background: #111923;
+  border: 1px solid #233243;
+  border-radius: 14px;
+}
+
+.panel-elevated {
+  background: #172230;
+  border: 1px solid #2a3b4f;
+  border-radius: 12px;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.anomaly-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 1.8s ease-out infinite;
+}
+
+input[type='range'].styled-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: #233243;
+  outline: none;
+}
+
+input[type='range'].styled-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  border: 2px solid #0b1117;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].styled-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type='range'].styled-range.range-sky::-webkit-slider-thumb {
+  background: #38bdf8;
+}
+input[type='range'].styled-range.range-amber::-webkit-slider-thumb {
+  background: #f59e0b;
+}
+input[type='range'].styled-range.range-lime::-webkit-slider-thumb {
+  background: #a3e635;
+}
+input[type='range'].styled-range.range-rose::-webkit-slider-thumb {
+  background: #fb7185;
+}

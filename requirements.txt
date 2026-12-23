@@ -1,0 +1,16 @@
+# Core runtime & API
+fastapi==0.135.2
+uvicorn==0.42.0
+pydantic==2.12.5
+requests==2.33.0
+
+# Data science & ML
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.15.3
+
+# Visualization & legacy Streamlit dashboard
+matplotlib==3.10.8
+plotly==6.6.0
+streamlit==1.55.0

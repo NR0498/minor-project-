@@ -1,0 +1,31 @@
+# Python virtual environments & bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Node / Dashboard build
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.vite/
+node_modules/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Large dataset folders (keep locally, do not commit to Git)
+# data/raw/ (~171 MB) and data/processed/ (~232 MB) exceed GitHub file limits.
+# Small artifacts (data/database.db ~140 KB, data/results/ ~2.6 MB) remain trackable.
+data/raw/
+data/processed/
+
+# Logs & runtime artifacts
+logs/
+*.log
+.DS_Store
+Thumbs.db
