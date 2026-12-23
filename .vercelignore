@@ -1,0 +1,14 @@
+# Exclude heavy datasets, Python code, docs, and local build caches from Vercel CLI uploads
+/data/
+/docs/
+/paper/
+/src/
+/legacy_streamlit/
+/requirements.txt
+/dashboard/node_modules/
+/dashboard/dist/
+/dashboard/.vite/
+/.git/
+/__pycache__/
+/venv/
+/.venv/

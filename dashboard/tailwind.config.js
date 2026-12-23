@@ -4,14 +4,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Space Grotesk"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        canvas: '#0b1117',
-        surface: '#111923',
-        elevated: '#172230',
-        border: '#233243',
+        canvas: '#090f16',
+        surface: '#0f1722',
+        elevated: '#152030',
+        border: '#213044',
+      },
+      transitionTimingFunction: {
+        'expo-out': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'spring-soft': 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

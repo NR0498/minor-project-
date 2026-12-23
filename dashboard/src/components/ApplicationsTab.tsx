@@ -190,29 +190,31 @@ export default function ApplicationsTab({ onLaunchPreset }: ApplicationsTabProps
           simulator.
         </p>
 
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="stagger-in mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {USE_CASES.map((u) => {
             const isActive = u.id === active.id
             return (
               <button
                 key={u.id}
                 onClick={() => setSelectedId(u.id)}
-                className={`rounded-xl border p-4 text-left transition ${
+                className={`group rounded-xl border p-4 text-left transition-colors duration-200 ${
                   isActive
-                    ? 'bg-[#172434] shadow-lg'
-                    : 'border-[#233243] bg-[#0e151f] hover:border-[#334860]'
+                    ? 'bg-[#162434]'
+                    : 'border-[#213044] bg-[#0b121b] hover:border-[#344d69] hover:bg-[#101a26]'
                 }`}
                 style={{ borderColor: isActive ? u.accent : undefined }}
               >
-                <div
-                  className="mb-3 inline-flex rounded-lg p-2"
-                  style={{ color: u.accent, backgroundColor: `${u.accent}1f` }}
-                >
-                  {u.icon}
-                </div>
-                <div className="text-sm font-semibold text-white">{u.shortLabel}</div>
-                <div className="mt-1 font-mono text-[11px] text-slate-400">
-                  α={u.preset.params.alpha} · β={u.preset.params.beta} · γ={u.preset.params.gamma}
+                <div className="hover-lift-surface">
+                  <div
+                    className="mb-3 inline-flex rounded-lg p-2 transition-transform duration-200 group-hover:scale-105"
+                    style={{ color: u.accent, backgroundColor: `${u.accent}1f` }}
+                  >
+                    {u.icon}
+                  </div>
+                  <div className="font-display text-sm font-semibold text-white">{u.shortLabel}</div>
+                  <div className="mt-1 font-mono text-[11px] text-slate-400">
+                    α={u.preset.params.alpha} · β={u.preset.params.beta} · γ={u.preset.params.gamma}
+                  </div>
                 </div>
               </button>
             )
@@ -220,7 +222,7 @@ export default function ApplicationsTab({ onLaunchPreset }: ApplicationsTabProps
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <section key={active.id} className="animate-panel-swap grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="panel p-6 lg:col-span-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-3">

@@ -2,12 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-canvas: #090f16;
+  --bg-surface: #0f1722;
+  --bg-elevated: #152030;
+  --border-subtle: #213044;
+  --border-strong: #314660;
+  --accent-teal: #2dd4bf;
+  --accent-sky: #38bdf8;
+  --accent-amber: #f59e0b;
+  --accent-lime: #a3e635;
+  --accent-rose: #fb7185;
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
 @layer base {
   html,
   body {
-    background-color: #0b1117;
+    background-color: var(--bg-canvas);
     color: #e6edf3;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    caret-color: var(--accent-teal);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Space Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgba(45, 212, 191, 0.28);
+    color: #f0fdfa;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-teal);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  a {
+    text-underline-offset: 3px;
   }
 
   /* Custom sleek scrollbars */
@@ -16,14 +65,14 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0b1117;
+    background: #090f16;
   }
   ::-webkit-scrollbar-thumb {
-    background: #233243;
+    background: #213044;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #33485f;
+    background: #334a66;
   }
 }
 
@@ -31,23 +80,109 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Single elevation contract: hairline border (no competing wide drop shadows) */
 .panel {
-  background: #111923;
-  border: 1px solid #233243;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
+  transition: border-color 220ms var(--ease-expo-out), background-color 220ms var(--ease-expo-out);
 }
 
-.panel-elevated {
-  background: #172230;
-  border: 1px solid #2a3b4f;
-  border-radius: 12px;
+.panel-interactive {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  transition: border-color 220ms var(--ease-expo-out), background-color 220ms var(--ease-expo-out);
+}
+
+.panel-interactive:hover {
+  border-color: var(--border-strong);
+  background: #121c29;
+}
+
+/* Child carries hover motion so hovered outer hit target never flickers */
+.hover-lift-surface {
+  transition: transform 240ms var(--ease-expo-out);
+}
+.group:hover .hover-lift-surface {
+  transform: translateY(-2px);
 }
 
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 28px 28px;
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Keyframes — GPU-friendly, exponential deceleration */
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes panelSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    clip-path: inset(0 0 14% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes alertSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 @keyframes pulseRing {
@@ -56,40 +191,141 @@
     opacity: 0.85;
   }
   100% {
-    transform: scale(2.4);
+    transform: scale(2.45);
     opacity: 0;
   }
+}
+
+@keyframes knnFlow {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes liveDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes subtleSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes radarOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-tab-enter {
+  animation: tabEnter 360ms var(--ease-expo-out) both;
+}
+
+.animate-panel-swap {
+  animation: panelSwap 260ms var(--ease-expo-out) both;
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 620ms var(--ease-expo-out) both;
+}
+
+.animate-alert-in {
+  animation: alertSlideIn 280ms var(--ease-expo-out) both;
+}
+
+.animate-backdrop {
+  animation: backdropFade 180ms ease-out both;
+}
+
+.animate-modal {
+  animation: modalZoom 260ms var(--ease-expo-out) both;
+}
+
+.animate-live-dot {
+  animation: liveDot 1.8s ease-in-out infinite;
+}
+
+.animate-radar-orbit {
+  transform-origin: center;
+  animation: radarOrbit 18s linear infinite;
 }
 
 .anomaly-pulse {
   transform-box: fill-box;
   transform-origin: center;
-  animation: pulseRing 1.8s ease-out infinite;
+  animation: pulseRing 1.9s ease-out infinite;
 }
 
+.knn-link-flow {
+  animation: knnFlow 1.2s linear infinite;
+}
+
+.sweep-line {
+  animation: subtleSweep 4.8s ease-in-out infinite;
+}
+
+/* Smooth staggered reveal for sibling lists (capped short) */
+.stagger-in > * {
+  animation: panelSwap 380ms var(--ease-expo-out) both;
+}
+.stagger-in > *:nth-child(1) { animation-delay: 40ms; }
+.stagger-in > *:nth-child(2) { animation-delay: 85ms; }
+.stagger-in > *:nth-child(3) { animation-delay: 130ms; }
+.stagger-in > *:nth-child(4) { animation-delay: 175ms; }
+.stagger-in > *:nth-child(5) { animation-delay: 220ms; }
+.stagger-in > *:nth-child(6) { animation-delay: 265ms; }
+
+/* Custom range inputs */
 input[type='range'].styled-range {
   -webkit-appearance: none;
   appearance: none;
   height: 5px;
   border-radius: 999px;
-  background: #233243;
+  background: #213044;
   outline: none;
+  transition: background-color 160ms ease;
+}
+
+input[type='range'].styled-range:hover {
+  background: #2c405a;
 }
 
 input[type='range'].styled-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   background: #2dd4bf;
-  border: 2px solid #0b1117;
+  border: 2px solid #090f16;
   cursor: pointer;
-  transition: transform 0.12s ease;
+  transition: transform 140ms var(--ease-expo-out), box-shadow 140ms ease;
 }
 
 input[type='range'].styled-range::-webkit-slider-thumb:hover {
-  transform: scale(1.18);
+  transform: scale(1.2);
+}
+
+input[type='range'].styled-range::-webkit-slider-thumb:active {
+  transform: scale(1.1);
 }
 
 input[type='range'].styled-range.range-sky::-webkit-slider-thumb {
@@ -103,4 +339,42 @@ input[type='range'].styled-range.range-lime::-webkit-slider-thumb {
 }
 input[type='range'].styled-range.range-rose::-webkit-slider-thumb {
   background: #fb7185;
+}
+
+/* Smooth SVG node transitions in simulator */
+.sim-node-circle {
+  transition: cx 260ms var(--ease-expo-out), cy 260ms var(--ease-expo-out), r 260ms var(--ease-expo-out), fill 240ms ease;
+}
+
+/* Accessible reduced-motion alternative: reduce movement, preserve state/opacity transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-tab-enter,
+  .animate-panel-swap,
+  .animate-hero-reveal,
+  .animate-alert-in,
+  .animate-modal,
+  .stagger-in > * {
+    animation-name: backdropFade !important;
+    animation-duration: 180ms !important;
+    animation-delay: 0ms !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+
+  .anomaly-pulse,
+  .knn-link-flow,
+  .animate-live-dot,
+  .sweep-line,
+  .animate-radar-orbit {
+    animation: none !important;
+  }
+
+  .hover-lift-surface {
+    transform: none !important;
+  }
 }

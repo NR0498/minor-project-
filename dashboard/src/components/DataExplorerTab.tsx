@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AlertCircle, CheckCircle2, Image as ImageIcon, X } from 'lucide-react'
 import {
   Bar,
@@ -47,6 +47,15 @@ function corrColor(v: number): string {
 
 export default function DataExplorerTab({ data }: DataExplorerTabProps) {
   const [lightbox, setLightbox] = useState<{ file: string; title: string } | null>(null)
+
+  useEffect(() => {
+    if (!lightbox) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightbox])
 
   const normalScatter = data.scatterSample.filter((p) => p.trueLabel === 0)
   const anomalyScatter = data.scatterSample.filter((p) => p.trueLabel === 1)
@@ -317,17 +326,19 @@ export default function DataExplorerTab({ data }: DataExplorerTabProps) {
             <button
               key={fig.file}
               onClick={() => setLightbox(fig)}
-              className="group overflow-hidden rounded-xl border border-[#233243] bg-[#0e151f] text-left transition hover:border-teal-400/50"
+              className="group overflow-hidden rounded-xl border border-[#213044] bg-[#0b121b] text-left transition-colors duration-200 hover:border-teal-400/50"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-white p-1">
-                <img
-                  src={`/data/figures/${fig.file}`}
-                  alt={fig.title}
-                  loading="lazy"
-                  className="h-full w-full object-contain transition group-hover:scale-[1.03]"
-                />
+              <div className="hover-lift-surface">
+                <div className="aspect-[4/3] overflow-hidden bg-white p-1">
+                  <img
+                    src={`/data/figures/${fig.file}`}
+                    alt={fig.title}
+                    loading="lazy"
+                    className="h-full w-full object-contain transition-transform duration-300 ease-expo-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="px-2.5 py-2 text-[11px] font-medium text-slate-300">{fig.title}</div>
               </div>
-              <div className="px-2.5 py-2 text-[11px] font-medium text-slate-300">{fig.title}</div>
             </button>
           ))}
         </div>
@@ -336,11 +347,11 @@ export default function DataExplorerTab({ data }: DataExplorerTabProps) {
       {/* Lightbox Modal */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="animate-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           onClick={() => setLightbox(null)}
         >
           <div
-            className="relative max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl border border-[#2a3b4f] bg-[#111923] p-4"
+            className="animate-modal relative max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl border border-[#2a3b4f] bg-[#0f1722] p-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between gap-4">

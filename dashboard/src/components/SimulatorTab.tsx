@@ -503,9 +503,10 @@ export default function SimulatorTab({
                       y1={p1.y}
                       x2={p2.x}
                       y2={p2.y}
+                      className={isHighlighted ? 'knn-link-flow' : undefined}
                       stroke={
                         isHighlighted
-                          ? 'rgba(56, 189, 248, 0.85)'
+                          ? 'rgba(56, 189, 248, 0.9)'
                           : 'rgba(148, 163, 184, 0.14)'
                       }
                       strokeWidth={isHighlighted ? 2.2 : 1}
@@ -571,9 +572,10 @@ export default function SimulatorTab({
                       cy={p.y}
                       r={radius}
                       fill={fill}
-                      fillOpacity={0.9}
-                      stroke="#0b1117"
+                      fillOpacity={0.92}
+                      stroke="#090f16"
                       strokeWidth={2}
+                      className="sim-node-circle"
                     />
                     <text
                       x={p.x}
@@ -596,7 +598,7 @@ export default function SimulatorTab({
         {/* Right Panel: Selected Node Inspector + Tuning Sliders */}
         <div className="space-y-5 xl:col-span-4">
           {selectedNode && (
-            <div className="panel p-4">
+            <div key={selectedNode.id} className="panel animate-panel-swap p-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
@@ -854,7 +856,7 @@ export default function SimulatorTab({
                 <button
                   key={al.id}
                   onClick={() => setSelectedNodeId(al.nodeId)}
-                  className="flex w-full items-center justify-between rounded-lg border border-[#1f2d3d] bg-[#0d141d] px-3 py-2 text-left transition hover:border-rose-400/40"
+                  className="animate-alert-in flex w-full items-center justify-between rounded-lg border border-[#1f2d3d] bg-[#0d141d] px-3 py-2 text-left transition-colors duration-200 hover:border-rose-400/45 hover:bg-[#131c28]"
                 >
                   <div>
                     <div className="flex items-center gap-2 text-xs">

@@ -187,10 +187,10 @@ export default function MetricsTab({ data }: MetricsTabProps) {
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="precision" name="Precision" fill="#38bdf8" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="recall" name="Recall" fill="#f59e0b" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="f1" name="F1 Score" fill="#2dd4bf" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="accuracy" name="Accuracy" fill="#818cf8" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="precision" name="Precision" fill="#38bdf8" radius={[4, 4, 0, 0]} animationDuration={520} />
+                <Bar dataKey="recall" name="Recall" fill="#f59e0b" radius={[4, 4, 0, 0]} animationDuration={520} />
+                <Bar dataKey="f1" name="F1 Score" fill="#2dd4bf" radius={[4, 4, 0, 0]} animationDuration={520} />
+                <Bar dataKey="accuracy" name="Accuracy" fill="#818cf8" radius={[4, 4, 0, 0]} animationDuration={520} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -265,7 +265,7 @@ export default function MetricsTab({ data }: MetricsTabProps) {
             </select>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <div key={selectedModelName} className="animate-panel-swap mt-4 grid grid-cols-2 gap-3">
             <CmCell
               label="True Negative (TN)"
               count={selectedModel.tn}
@@ -412,6 +412,7 @@ export default function MetricsTab({ data }: MetricsTabProps) {
                   stroke="#2dd4bf"
                   strokeWidth={2.5}
                   dot={false}
+                  animationDuration={550}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -458,6 +459,7 @@ export default function MetricsTab({ data }: MetricsTabProps) {
                   stroke="#38bdf8"
                   strokeWidth={2.5}
                   dot={false}
+                  animationDuration={550}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -678,7 +680,14 @@ export default function MetricsTab({ data }: MetricsTabProps) {
                   stroke="#64748b"
                   fontSize={11}
                 />
-                <YAxis type="number" domain={[0.3, 0.9]} stroke="#64748b" fontSize={11} />
+                <YAxis
+                  type="number"
+                  dataKey="f1"
+                  name="F1 Score"
+                  domain={[0.3, 0.9]}
+                  stroke="#64748b"
+                  fontSize={11}
+                />
                 <Tooltip
                   cursor={{ strokeDasharray: '3 3' }}
                   contentStyle={{
@@ -693,6 +702,7 @@ export default function MetricsTab({ data }: MetricsTabProps) {
                   name={`Hybrid (μ=${data.significance.hybrid.mean.toFixed(3)})`}
                   data={data.significance.hybrid.values.map((v, i) => ({ run: i + 1, f1: v }))}
                   fill="#2dd4bf"
+                  isAnimationActive={false}
                 />
                 <Scatter
                   name={`IsolationForest (μ=${data.significance.isolationForest.mean.toFixed(3)})`}
@@ -701,6 +711,7 @@ export default function MetricsTab({ data }: MetricsTabProps) {
                     f1: v,
                   }))}
                   fill="#818cf8"
+                  isAnimationActive={false}
                 />
               </ScatterChart>
             </ResponsiveContainer>
